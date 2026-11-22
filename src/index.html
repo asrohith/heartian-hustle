@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heartian Hustle 3.0 – SH East</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#14206b;--mut:#6a7090;--acc:#1f3fd1;--yel:#e8a900;--line:#dfe5f7;--top:#fff6d1;--inp:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,Helvetica,Arial,sans-serif;background-color:#fff;background-attachment:fixed;background-size:cover;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%231f3fd1' stroke-opacity='.09' stroke-width='2'%3E%3Cpath d='M-50 120C200 40 300 260 560 190S900 20 1250 150'/%3E%3Cpath d='M-50 170C200 90 300 310 560 240S900 70 1250 200'/%3E%3Cpath d='M-50 620C250 520 380 760 650 650S950 520 1250 640'/%3E%3Cpath d='M-50 670C250 570 380 810 650 700S950 570 1250 690'/%3E%3Ccircle cx='1050' cy='330' r='170'/%3E%3Ccircle cx='1050' cy='330' r='130'/%3E%3C/g%3E%3C/svg%3E")}
+header{padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:4px solid var(--yel);background:rgba(255,255,255,.85)}
+h1{margin:0;font:400 clamp(26px,4vw,48px)/1.05 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:1px;color:var(--acc)}h1 em{font-style:normal;color:var(--yel)}
+h1 small{display:block;font-size:.4em;color:var(--mut);font-weight:500;letter-spacing:2px;text-transform:uppercase}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:20px 24px;max-width:1600px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:20px}
+.card{background:rgba(255,255,255,.92);border:2px solid var(--line);border-radius:26px;padding:20px;min-width:0;box-shadow:0 4px 18px rgba(31,63,209,.06)}
+h2{margin:0 0 10px;font:400 clamp(20px,2.4vw,32px)/1.1 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:1px;color:var(--acc)}
+h3{margin:18px 0 8px;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:clamp(13px,1.35vw,20px)}
+th,td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:.8em;text-transform:uppercase}
+td.t,th.t{text-align:left;white-space:normal;min-width:180px}
+td.p{font-weight:800;color:var(--acc);font-size:1.15em}
+tr.top td{background:var(--top)}
+.m{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.92em;align-items:center}
+.m b{font-variant-numeric:tabular-nums;color:var(--acc);white-space:nowrap}
+.m .n{color:var(--mut);margin-right:6px}
+.pend{color:var(--mut);font-size:.85em}
+.msg{padding:30px;text-align:center;color:var(--mut)}
+.row{display:grid;grid-template-columns:28px 1fr 56px 14px 56px auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:.9em}
+input,select{font:inherit;background:var(--inp);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px;width:100%;min-width:0}
+input[type=number]{text-align:center}
+.act{display:flex;gap:4px}.act button{padding:5px 10px;font-size:.85em}
+.add{display:grid;grid-template-columns:90px 1fr 1fr auto;gap:6px;margin-top:10px}
+.brow{padding:10px 0;border-bottom:1px solid var(--line);font-size:.9em}.gl{display:grid;grid-template-columns:1fr 56px 14px 56px;gap:6px;align-items:center;margin-top:5px}
+.bg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:5px}.gc{display:flex;gap:3px;align-items:center}.gc b{color:var(--mut);width:14px}.gc input{width:50px;padding:5px}.gc i{font-style:normal}
+#st{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--acc);color:#fff;padding:6px 14px;border-radius:999px;font-size:.85em;opacity:0;transition:.3s}
+@media(max-width:620px){.row{grid-template-columns:22px 1fr 46px 10px 46px}.row .act{grid-column:2/-1}.add{grid-template-columns:1fr}}
+footer{margin-top:30px;padding:22px 24px 26px;text-align:center;border-top:4px solid var(--yel);background:rgba(255,255,255,.85)}footer b{display:block;font:400 clamp(20px,2.6vw,30px)/1.1 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:1px;color:var(--acc)}footer b em{font-style:normal;color:var(--yel)}footer span{display:block;margin-top:4px;color:var(--mut);letter-spacing:2px;text-transform:uppercase;font-size:.85em}footer small{display:block;margin-top:10px;color:var(--mut);font-size:.85em}
+</style></head><body>
+<header><h1>HEARTIAN HUSTLE <em>3.0</em><small>Aquilae 2026-27 · SH East Campus</small></h1>
+<nav id="nav"></nav></header>
+<main id="app"><div class="msg">Loading…</div></main>
+<footer><b>HEARTIAN HUSTLE <em>3.0</em></b><span>Aquilae 2026-27</span><small>Created by R/S</small></footer>
+<div id="st"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const TEAMS={t1:"B.Com TAX A & M.Com",t2:"B.Com TAX B",t3:"B.Com CA, Fintech & MSW",t4:"B.Com FA & M.Sc EVS",t5:"B.Com BA",t6:"B.Sc & M.Sc Psychology",t7:"BBA IM & BSW",t8:"BBA BA & BBA LSM",t9:"BCA & M.Sc AI",t10:"B.Sc CA, B.Com TT & B.Com GT",t11:"BA, MA English & B.Sc Economics"};
+const POOLS={A:["t1","t4","t8","t10","t11"],B:["t2","t3","t5","t6","t7","t9"]};
+const BM=[[4,8],[1,9],[6,5],[10,2],[3,11],[7,10],[2,9],[5,8],[6,3],[11,4],[1,7]];
+const BW=[[4,5],[8,3],[7,2],[10,1],[11,9],[6,2],[11,8],[10,7],[4,1],[9,5],[3,6]];
+const mk=(arr,k)=>arr.map((p,i)=>({id:k+(i+1),n:i+1,a:"t"+p[0],b:"t"+p[1]}));
+const BADM=mk(BM,"bm"),BADW=mk(BW,"bw");
+const WIN={bad:3,fb:3},DRAW=1; // points per win / draw
+let atab="fb",S={results:{},fb:[],bad:[]},ref=null,isAdmin=false,view="fb",rot=null,dbOk=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tn=id=>esc(TEAMS[id]||id);
+
+function norm(x){if(!x)return null;if(x.g){let ga=0,gb=0,pf=0,pa=0;x.g.forEach(g=>{pf+=g[0];pa+=g[1];if(g[0]>g[1])ga++;else if(g[1]>g[0])gb++});if(x.g.length<2||ga==gb)return null;return{ga,gb,pf:pf*2/x.g.length,pa:pa*2/x.g.length}}if(x.a==null||x.b==null)return null;return{ga:x.a,gb:x.b,pf:x.a,pa:x.b}}
+function calc(teams,matches,kind){
+ const r={};teams.forEach(t=>r[t]={t,p:0,w:0,d:0,l:0,f:0,a:0,pts:0});
+ matches.forEach(m=>{const x=norm(S.results[m.id]);if(!x||!r[m.a]||!r[m.b])return;
+  const A=r[m.a],B=r[m.b];A.p++;B.p++;A.f+=x.pf;A.a+=x.pa;B.f+=x.pa;B.a+=x.pf;
+  if(x.ga>x.gb){A.w++;B.l++;A.pts+=WIN[kind]}else if(x.ga<x.gb){B.w++;A.l++;B.pts+=WIN[kind]}else{A.d++;B.d++;A.pts+=DRAW;B.pts+=DRAW}});
+ return Object.values(r).sort((a,b)=>b.pts-a.pts||(b.f-b.a)-(a.f-a.a)||b.f-a.f||TEAMS[a.t].localeCompare(TEAMS[b.t]));
+}
+function table(rows,kind){
+ const h=kind=="fb"?["MP","W","D","L","GF","GA","GD","Pts"]:["MP","W","L","D","PF","PA","PD","Pts"];
+ let o=`<div class="sc"><table><tr><th>#</th><th class="t">Team</th>${h.map(x=>`<th>${x}</th>`).join("")}</tr>`;
+ rows.forEach((r,i)=>{const fm=v=>Math.round(v*10)/10;const df=fm(r.f-r.a);const c=kind=="fb"?[r.p,r.w,r.d,r.l,r.f,r.a]:[r.p,r.w,r.l,r.d,fm(r.f),fm(r.a)];
+  o+=`<tr class="${i<2&&kind=="fb"||i<4&&kind!="fb"?"top":""}"><td>${i+1}</td><td class="t">${tn(r.t)}</td>${c.map(v=>`<td>${v}</td>`).join("")}<td>${df>0?"+":""}${df}</td><td class="p">${r.pts}</td></tr>`});
+ return o+"</table></div>";
+}
+function fixtures(list){
+ return list.map((m,i)=>{const x=S.results[m.id];const done=x&&x.a!=null;
+  return `<div class="m"><span><span class="n">${m.n||i+1}.</span>${tn(m.a)} <span class="pend">vs</span> ${tn(m.b)}</span>${done?`<b>${x.a} – ${x.b}</b>`:`<span class="pend">Upcoming</span>`}</div>`}).join("")||`<div class="pend">No fixtures yet.</div>`;
+}
+function fbMatches(p){return S.fb.filter(m=>m.pool==p).map((m,i)=>({...m,n:i+1}))}
+function renderPublic(){
+ let h="";
+ if(view=="fb"){
+  h=`<div class="grid">`+["A","B"].map(p=>`<div class="card"><h2>⚽ Football – Pool ${p}</h2>${table(calc(POOLS[p],fbMatches(p),"fb"),"fb")}</div>`).join("")+`</div>`;
+ }else{
+  h=`<div class="grid">`+[["Men",badList("m")],["Women",badList("w")]].map(([n,L])=>`<div class="card"><h2>🏸 Badminton – ${n}</h2>${table(calc(Object.keys(TEAMS),L,"bad"),"bad")}</div>`).join("")+`</div>`;
+ }
+ $("app").innerHTML=h;
+}
+function nav(){
+ if(isAdmin&&location.hash=="#admin"){$("nav").innerHTML=`<button onclick="location.hash=''">← Public view</button>`+[["fb","⚽ Football"],["bm","🏸 Men"],["bw","🏸 Women"]].map(([k,l])=>`<button class="${atab==k?"on":""}" onclick="setA('${k}')">${l}</button>`).join("")+`<button onclick="doLogout()">Logout</button>`;return}
+ $("nav").innerHTML=[["fb","⚽ Football"],["bad","🏸 Badminton"]].map(([k,l])=>`<button class="${view==k?"on":""}" onclick="setV('${k}')">${l}</button>`).join("")+`<button class="${rot?"on":""}" onclick="toggleRot()">📺 Screen mode</button>`;
+}
+function setV(v){view=v;nav();render()}
+function toggleRot(){if(rot){clearInterval(rot);rot=null}else{rot=setInterval(()=>setV(view=="fb"?"bad":"fb"),15000)}nav()}
+
+/* ---------- admin ---------- */
+function toast(t){const s=$("st");s.textContent=t;s.style.opacity=1;setTimeout(()=>s.style.opacity=0,1800)}
+async function save(){try{await ref.set(S);toast("Saved ✓");render()}catch(e){toast("Save failed");err("Save failed: "+((e&&(e.message||e.code))||"no permission"))}}
+function opts(sel){return Object.keys(TEAMS).map(k=>`<option value="${k}" ${k==sel?"selected":""}>${esc(TEAMS[k])}</option>`).join("")}
+function setA(k){atab=k;nav();renderAdmin()}
+function brow(m,del){const g=(S.results[m.id]||{}).g||[];const v=(k,j)=>g[k]&&g[k][j]!=null?g[k][j]:"";const done=!!norm(S.results[m.id]);
+ const G=["S","D","R"].map((l,k)=>`<span class="gc"><b>${l}</b><input type="number" min="0" id="g${k}0_${m.id}" value="${v(k,0)}"><i>–</i><input type="number" min="0" id="g${k}1_${m.id}" value="${v(k,1)}"></span>`).join("");
+ return `<div class="brow"><div>${m.n}. ${tn(m.a)} <span class="pend">vs</span> ${tn(m.b)} ${done?"✅":""}</div><div class="bg">${G}<span class="act"><button class="on" onclick="setRes('${m.id}')">Save</button><button onclick="clr('${m.id}')">Clear</button>${del?`<button onclick="delFb('${m.id}',this)">✕</button>`:""}</span></div></div>`}
+function browOld(m,del){const g=(S.results[m.id]||{}).g||[];const v=(k,j)=>g[k]&&g[k][j]!=null?g[k][j]:"";
+ const L=["Singles","Doubles","Reverse singles (only if 1–1)"];
+ return `<div class="brow"><div>${m.n}. <b>${tn(m.a)}</b> <span class="pend">vs</span> <b>${tn(m.b)}</b></div>`+L.map((l,k)=>`<div class="gl"><span class="pend">${l}</span><input type="number" min="0" id="g${k}0_${m.id}" value="${v(k,0)}"><span>–</span><input type="number" min="0" id="g${k}1_${m.id}" value="${v(k,1)}"></div>`).join("")+`<div class="act" style="margin-top:6px"><button class="on" onclick="setRes('${m.id}')">Save</button><button onclick="clr('${m.id}')">Clear</button>${del?`<button onclick="delFb('${m.id}',this)">✕</button>`:""}</div></div>`}
+function row(m,del){if(/^b[mwd]/.test(m.id))return brow(m,del);const x=S.results[m.id]||{};
+ return `<div class="row"><span>${m.n||""}</span><span>${tn(m.a)}<br><span class="pend">vs</span> ${tn(m.b)}</span>
+ <input type="number" min="0" id="a_${m.id}" value="${x.a??""}"><span>–</span><input type="number" min="0" id="b_${m.id}" value="${x.b??""}">
+ <span class="act"><button class="on" onclick="setRes('${m.id}')">Save</button><button onclick="clr('${m.id}')">Clear</button>${del?`<button onclick="delFb('${m.id}',this)">✕</button>`:""}</span></div>`}
+function okGame(a,b){return a!=b}
+function setBad(id){const g=[];for(let k=0;k<3;k++){const a=$("g"+k+"0_"+id).value,b=$("g"+k+"1_"+id).value;if(a===""&&b===""&&k==2)continue;if(a===""||b===""){toast(k<2?"Enter singles and doubles scores":"Enter both reverse singles scores");return}g.push([+a,+b])}
+ for(const [a,b] of g){if(!okGame(a,b)){toast("A game cannot end level ("+a+"-"+b+"). Enter the final score.");return}}
+ if(g.length==3&&(g[0][0]>g[0][1])==(g[1][0]>g[1][1])){toast("Reverse singles is only played at 1-1");return}
+ S.results[id]={g};save();if(g.length==2&&(g[0][0]>g[0][1])!=(g[1][0]>g[1][1]))toast("1-1: add reverse singles to finish this tie")}
+function setRes(id){if(/^b[mwd]/.test(id))return setBad(id);const a=$("a_"+id).value,b=$("b_"+id).value;if(a===""||b===""){toast("Enter both scores");return}
+ S.results[id]={a:+a,b:+b};save()}
+function clr(id){delete S.results[id];save()}
+function delFb(id,btn){if(btn&&btn.dataset.s!="1"){btn.dataset.s="1";btn.textContent="Sure?";setTimeout(()=>{btn.dataset.s="";btn.textContent="✕"},3000);return}S.fb=S.fb.filter(m=>m.id!=id);S.bad=S.bad.filter(m=>m.id!=id);delete S.results[id];save()}
+function badList(c){const base=c=="m"?BADM:BADW;return base.concat(S.bad.filter(m=>m.cat==c).map((m,i)=>({...m,n:base.length+i+1})))}
+function addBad(){const e=$("be");e.textContent="";const c=$("bc").value,a=$("ba").value,b=$("bb").value;if(!ref){e.textContent="Not connected. Reload and sign in.";return}if(a==b){e.textContent="Pick two different teams.";return}S.bad.push({id:"bd"+Date.now(),cat:c,a,b});save()}
+function fillPool(){const p=$("fp").value,o=POOLS[p].map(k=>`<option value="${k}">${esc(TEAMS[k])}</option>`).join("");$("fa").innerHTML=o;$("fb").innerHTML=o;$("fb").selectedIndex=1}
+function err(t){const e=$("fe");if(e)e.textContent=t}
+function addFb(){err("");const p=$("fp").value,a=$("fa").value,b=$("fb").value;if(!ref){err("Not connected to the database. Reload and sign in.");return}if(a==b){err("Pick two different teams.");return}
+ 
+ S.fb.push({id:"fb"+Date.now(),pool:p,a,b});save()}
+function poolOpts(){return ""}
+function renderAdmin(){
+ const pp=($("fp")||{}).value||"A";let h="";
+ if(atab=="fb"){h=`<div class="card"><h2>⚽ Football</h2>${["A","B"].map(p=>`<h3>Pool ${p}</h3>${fbMatches(p).map(m=>row(m,true)).join("")||'<div class="pend">No fixtures yet – add below.</div>'}`).join("")}<h3>Add fixture</h3><div class="add"><select id="fp" onchange="fillPool()"><option>A</option><option>B</option></select><select id="fa"></select><select id="fb"></select><button class="on" onclick="addFb()">Add</button></div><div id="fe" class="pend" style="color:#c0392b;font-weight:600"></div><div class="pend" style="margin-top:6px">Win = 3 pts, draw = 1.</div></div>`}
+ else{const c=atab=="bw"?"w":"m",cn=c=="w"?"Women":"Men";h=`<div class="card"><h2>🏸 Badminton – ${cn}</h2><div class="pend">S = singles, D = doubles, R = reverse singles (only if 1–1). Enter the final score of each game, then Save. ✅ = counted in the table. Win = 3 pts.</div>${badList(c).map(m=>row(m,m.cat)).join("")}<h3>Add match</h3><div class="add"><select id="bc"><option value="${c}">${cn}</option></select><select id="ba">${opts()}</select><select id="bb">${opts("t2")}</select><button class="on" onclick="addBad()">Add</button></div><div id="be" class="pend" style="color:#c0392b;font-weight:600"></div></div>`}
+ $("app").innerHTML=`<div style="max-width:900px;margin:auto">${h}</div>`;
+ if(atab=="fb"){$("fp").value=pp;fillPool()}
+}
+function renderAdminOld(){
+ const pp=($("fp")||{}).value||"A";
+ $("app").innerHTML=`<div class="grid">
+ <div class="card"><h2>⚽ Football</h2>
+  ${["A","B"].map(p=>`<h3>Pool ${p}</h3>${fbMatches(p).map(m=>row(m,true)).join("")||'<div class="pend">No fixtures yet – add below.</div>'}`).join("")}
+  <h3>Add fixture</h3><div class="add"><select id="fp" onchange="fillPool()"><option>A</option><option>B</option></select><select id="fa"></select><select id="fb"></select><button class="on" onclick="addFb()">Add</button></div><div id="fe" class="pend" style="color:#c0392b;font-weight:600"></div>
+  <div class="pend" style="margin-top:6px">Pick teams from the same pool. Win = 3 pts, draw = 1.</div></div>
+ <div class="card"><h2>🏸 Badminton – Men</h2>${badList("m").map(m=>row(m,m.cat)).join("")}
+  <h2 style="margin-top:20px">🏸 Badminton – Women</h2>${badList("w").map(m=>row(m,m.cat)).join("")}
+  <h3>Add badminton match</h3><div class="add"><select id="bc"><option value="m">Men</option><option value="w">Women</option></select><select id="ba">${opts()}</select><select id="bb">${opts("t2")}</select><button class="on" onclick="addBad()">Add</button></div><div id="be" class="pend" style="color:#c0392b;font-weight:600"></div>
+  <div class="pend" style="margin-top:6px">Per tie enter each game score: singles, doubles, and reverse singles only if 1–1. Games cannot end level; enter the final score even if it ran past 11 (15–13, 21–19…). Win = 3 pts. A 3-game tie is scaled to 2 games so every tie counts equally in PF/PA/PD. Tables update automatically.</div></div></div>`;
+ $("fp").value=pp;fillPool();
+}
+function render(){
+ nav();
+ if(isAdmin&&location.hash=="#admin"){
+  if(!document.querySelector(".row")||!document.activeElement||document.activeElement.tagName!="INPUT")renderAdmin();
+ }else{
+  if(location.hash=="#admin"&&!isAdmin)$("app").innerHTML=(!$("lu")&&($("app").innerHTML=loginForm()));
+  else renderPublic();
+ }
+}
+window.addEventListener("hashchange",()=>{if(location.hash=="#admin"&&rot){toggleRot()}render()});
+
+let auth=null;
+function loginForm(){return `<div class="card" style="max-width:380px;margin:30px auto"><h2>Admin Login</h2><input id="lu" placeholder="Admin ID or email" autocomplete="username" style="margin-bottom:8px"><input id="lp" type="password" placeholder="Password" autocomplete="current-password" style="margin-bottom:10px" onkeydown="if(event.key=='Enter')doLogin()"><button class="on" onclick="doLogin()" style="width:100%">Login</button><div id="le" style="color:#c0392b;font-weight:600;margin-top:8px"></div></div>`}
+async function doLogin(){const u=$("lu").value.trim().toLowerCase(),p=$("lp").value;$("le").textContent="";try{await auth.signInWithEmailAndPassword(u.includes("@")?u:u+ADMIN_DOMAIN,p)}catch(e){$("le").textContent="Wrong ID or password."}}
+function doLogout(){auth.signOut();location.hash=""}
+(function init(){
+ if(FIREBASE_CONFIG.apiKey.startsWith("PASTE")){$("app").innerHTML='<div class="msg">Setup needed: add your Firebase details to FIREBASE_CONFIG in this file.</div>';return}
+ firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();
+ ref=firebase.firestore().doc("hh/state");dbOk=true;
+ auth.onAuthStateChanged(u=>{isAdmin=!!u;if(isAdmin&&location.hash=="#admin")renderAdmin();else render()});
+ ref.onSnapshot(s=>{const d=s.exists?s.data():{};S=JSON.parse(JSON.stringify({results:d.results||{},fb:d.fb||[],bad:d.bad||[]}));if(location.hash=="#admin"&&isAdmin)renderAdmin();else render()},e=>{$("app").innerHTML='<div class="msg">Could not load data. Check the Firebase setup.</div>'});
+})();
+</script></body></html>
