@@ -102,7 +102,9 @@ function toggleRot(){if(rot){clearInterval(rot);rot=null}else{rot=setInterval(()
 
 /* ---------- admin ---------- */
 function toast(t){const s=$("st");s.textContent=t;s.style.opacity=1;setTimeout(()=>s.style.opacity=0,1800)}
-async function save(){try{await ref.set(S);toast("Saved ✓");render()}catch(e){toast("Save failed");err("Save failed: "+((e&&(e.message||e.code))||"no permission"))}}
+function pack(o){const c=JSON.parse(JSON.stringify(o));Object.values(c.results||{}).forEach(r=>{if(r.g)r.g=r.g.map(x=>({a:x[0],b:x[1]}))});return c}
+function unpack(o){Object.values(o.results||{}).forEach(r=>{if(r.g)r.g=r.g.map(x=>Array.isArray(x)?x:[x.a,x.b])});return o}
+async function save(){try{await ref.set(pack(S));toast("Saved ✓");render()}catch(e){toast("Save failed: "+((e&&(e.code||e.message))||""));err("Save failed: "+((e&&(e.message||e.code))||"no permission"))}}
 function opts(sel){return Object.keys(TEAMS).map(k=>`<option value="${k}" ${k==sel?"selected":""}>${esc(TEAMS[k])}</option>`).join("")}
 function setA(k){atab=k;nav();renderAdmin()}
 function brow(m,del){const g=(S.results[m.id]||{}).g||[];const v=(k,j)=>g[k]&&g[k][j]!=null?g[k][j]:"";const done=!!norm(S.results[m.id]);
@@ -172,6 +174,6 @@ function doLogout(){auth.signOut();location.hash=""}
  firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();
  ref=firebase.firestore().doc("hh/state");dbOk=true;
  auth.onAuthStateChanged(u=>{isAdmin=!!u;if(isAdmin&&location.hash=="#admin")renderAdmin();else render()});
- ref.onSnapshot(s=>{const d=s.exists?s.data():{};S=JSON.parse(JSON.stringify({results:d.results||{},fb:d.fb||[],bad:d.bad||[]}));if(location.hash=="#admin"&&isAdmin)renderAdmin();else render()},e=>{$("app").innerHTML='<div class="msg">Could not load data. Check the Firebase setup.</div>'});
+ ref.onSnapshot(s=>{const d=s.exists?s.data():{};S=unpack(JSON.parse(JSON.stringify({results:d.results||{},fb:d.fb||[],bad:d.bad||[]})));if(location.hash=="#admin"&&isAdmin)renderAdmin();else render()},e=>{$("app").innerHTML='<div class="msg">Could not load data. Check the Firebase setup.</div>'});
 })();
 </script></body></html>
