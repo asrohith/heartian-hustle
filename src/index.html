@@ -98,7 +98,7 @@ function nav(){
  $("nav").innerHTML=[["fb","⚽ Football"],["bad","🏸 Badminton"]].map(([k,l])=>`<button class="${view==k?"on":""}" onclick="setV('${k}')">${l}</button>`).join("")+`<button class="${rot?"on":""}" onclick="toggleRot()">📺 Screen mode</button>`;
 }
 function setV(v){view=v;nav();render()}
-function toggleRot(){if(rot){clearInterval(rot);rot=null}else{rot=setInterval(()=>setV(view=="fb"?"bad":"fb"),15000)}nav()}
+function toggleRot(){if(rot){clearInterval(rot);rot=null}else{rot=setInterval(()=>setV(view=="fb"?"bad":"fb"),8000)}nav()}
 
 /* ---------- admin ---------- */
 function toast(t){const s=$("st");s.textContent=t;s.style.opacity=1;setTimeout(()=>s.style.opacity=0,1800)}
