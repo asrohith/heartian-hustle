@@ -152,26 +152,30 @@ function bidBlock(n){
 }
 function addBid(n){const t=$("bt"+n).value,p=$("bp"+n).value;
  if(!t||p===""||!num(p)){toast("Choose a team and enter bidding points (+ or -)");return}
- const e=S.events["e"+n]||(S.events["e"+n]={});(e.bids=e.bids||[]).push({t,pts:num(p)});$("bt"+n).value="";$("bp"+n).value="";save()}
+ const e=S.events["e"+n]||(S.events["e"+n]={});(e.bids=e.bids||[]).push({t,pts:num(p)});$("bt"+n).value="";$("bp"+n).value="";dropDraft(new RegExp("^b[tp]"+n+"$"));save()}
 function delBid(n,i,btn){
  if(btn&&btn.dataset.s!="1"){btn.dataset.s="1";btn.textContent="Sure?";setTimeout(()=>{btn.dataset.s="";btn.textContent="\u2715"},3000);return}
  const e=S.events["e"+n];if(e&&e.bids){e.bids.splice(i,1);if(!e.bids.length)delete e.bids;if(!Object.keys(e).length)delete S.events["e"+n]}save()}
-function defM(n,i){const m=$("m"+n+"_"+i);if($("t"+n+"_"+i).value&&m.value==="")m.value=PLACES[i][2]}
-function saveEv(n){const p=[],seen={};
+function defM(n,i){const m=$("m"+n+"_"+i);if($("t"+n+"_"+i).value&&m.value===""){m.value=PLACES[i][2];draft["m"+n+"_"+i]=m.value}}function saveEv(n){const p=[],seen={};
  for(let i=0;i<3;i++){const t=$("t"+n+"_"+i).value,m=$("m"+n+"_"+i).value;
   if(!t){if(m!==""){toast("Choose a team for "+PLACES[i][1]+" place");return}p.push(null);continue}
   if(seen[t]){toast("A team can take only one place");return}seen[t]=1;p.push({t,m:m===""?PLACES[i][2]:num(m)});$("m"+n+"_"+i).value=p[p.length-1].m}
  if(!p.some(x=>x)){toast("Choose at least one team");return}
- S.events["e"+n]={...(S.events["e"+n]||{}),p,ts:Date.now()};save()}
-function clrEv(n){for(let i=0;i<3;i++){$("t"+n+"_"+i).value="";$("m"+n+"_"+i).value=""}const e=S.events["e"+n];if(e&&e.bids&&e.bids.length)S.events["e"+n]={bids:e.bids};else delete S.events["e"+n];save()}
-function volAdmin(){ return `<div class="card" style="max-width:640px;margin:auto"><h2>Volunteer marks</h2><div class="pend" style="margin-bottom:6px">Type each team\u2019s volunteer marks and press Save. They are added to each team\u2019s total but are not shown on the public page.</div>`+Object.keys(TEAMS).map(t=>`<div class="pr2"><span>${tn(t)}</span><input type="number" step="any" id="vt_${t}" value="${S.vol[t]??""}"></div>`).join("")+`<div class="act" style="margin-top:10px"><button class="on" onclick="saveVol()">Save volunteer marks</button></div></div>`;
+S.events["e"+n]={...(S.events["e"+n]||{}),p,ts:Date.now()};dropDraft(new RegExp("^[tm]"+n+"_"));save()}
+function clrEv(n){dropDraft(new RegExp("^[tm]"+n+"_"));const e=S.events["e"+n];if(e&&e.bids&&e.bids.length)S.events["e"+n]={bids:e.bids};else delete S.events["e"+n];save()}function volAdmin(){ return `<div class="card" style="max-width:640px;margin:auto"><h2>Volunteer marks</h2><div class="pend" style="margin-bottom:6px">Type each team\u2019s volunteer marks and press Save. They are added to each team\u2019s total but are not shown on the public page.</div>`+Object.keys(TEAMS).map(t=>`<div class="pr2"><span>${tn(t)}</span><input type="number" step="any" id="vt_${t}" value="${S.vol[t]??""}"></div>`).join("")+`<div class="act" style="margin-top:10px"><button class="on" onclick="saveVol()">Save volunteer marks</button></div></div>`;
 }
-function saveVol(){Object.keys(TEAMS).forEach(t=>{const v=$("vt_"+t).value;if(v==="")delete S.vol[t];else S.vol[t]=num(v)});save()}
+function saveVol(){Object.keys(TEAMS).forEach(t=>{const v=$("vt_"+t).value;if(v==="")delete S.vol[t];else S.vol[t]=num(v)});dropDraft(/^vt_/);save()}
+const draft={};
+["input","change"].forEach(ev=>document.addEventListener(ev,e=>{const el=e.target;if(el&&/^(t\d+_|m\d+_|bt|bp|vt_)/.test(el.id||""))draft[el.id]=el.value}));
+function dropDraft(re){Object.keys(draft).forEach(k=>{if(re.test(k))delete draft[k]})}
 function renderAdmin(){
- const keep={};
- document.querySelectorAll("#app select[id],#app input[id]").forEach(el=>{keep[el.id]=el.value});
  $("app").innerHTML=atab=="ev"?`<div class="eg2">${EVENTS.map((n,i)=>evAdmin(i+1,n)).join("")}</div>`:volAdmin();
- document.querySelectorAll("#app select[id],#app input[id]").forEach(el=>{if(el.id in keep)el.value=keep[el.id]});
+ Object.keys(draft).forEach(id=>{const el=document.getElementById(id);if(el)el.value=draft[id]});
+}
+function dropDraft(re){Object.keys(draft).forEach(k=>{if(re.test(k))delete draft[k]})}
+function renderAdmin(){
+ $("app").innerHTML=atab=="ev"?`<div class="eg2">${EVENTS.map((n,i)=>evAdmin(i+1,n)).join("")}</div>`:volAdmin();
+ Object.keys(draft).forEach(id=>{const el=document.getElementById(id);if(el)el.value=draft[id]});
 }
 
 /* ---------- login ---------- */
