@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heartian Hustle 3.0 – SH East</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#14206b;--mut:#6a7090;--acc:#1f3fd1;--yel:#e8a900;--line:#dfe5f7;--top:#fff6d1;--inp:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,Helvetica,Arial,sans-serif;background-color:#fff;background-attachment:fixed;background-size:cover;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%231f3fd1' stroke-opacity='.09' stroke-width='2'%3E%3Cpath d='M-50 120C200 40 300 260 560 190S900 20 1250 150'/%3E%3Cpath d='M-50 170C200 90 300 310 560 240S900 70 1250 200'/%3E%3Cpath d='M-50 620C250 520 380 760 650 650S950 520 1250 640'/%3E%3Cpath d='M-50 670C250 570 380 810 650 700S950 570 1250 690'/%3E%3Ccircle cx='1050' cy='330' r='170'/%3E%3Ccircle cx='1050' cy='330' r='130'/%3E%3C/g%3E%3C/svg%3E")}
+header{padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:4px solid var(--yel);background:rgba(255,255,255,.85)}
+h1{margin:0;font:400 clamp(26px,4vw,48px)/1.05 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:1px;color:var(--acc)}h1 em{font-style:normal;color:var(--yel)}
+h1 small{display:block;font-size:.4em;color:var(--mut);font-weight:500;letter-spacing:2px;text-transform:uppercase}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:20px 24px;max-width:1600px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:20px}
+.card{background:rgba(255,255,255,.92);border:2px solid var(--line);border-radius:26px;padding:20px;min-width:0;box-shadow:0 4px 18px rgba(31,63,209,.06)}
+h2{margin:0 0 10px;font:400 clamp(20px,2.4vw,32px)/1.1 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:1px;color:var(--acc)}
+h3{margin:18px 0 8px;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:clamp(13px,1.35vw,20px)}
+th,td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:.8em;text-transform:uppercase}
+td.t,th.t{text-align:left;white-space:normal;min-width:180px}
+td.p{font-weight:800;color:var(--acc);font-size:1.15em}
+tr.top td{background:var(--top)}
+.m{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.92em;align-items:center}
+.m b{font-variant-numeric:tabular-nums;color:var(--acc);white-space:nowrap}
+.m .n{color:var(--mut);margin-right:6px}
+.pend{color:var(--mut);font-size:.85em}
+.msg{padding:30px;text-align:center;color:var(--mut)}
+.row{display:grid;grid-template-columns:28px 1fr 56px 14px 56px auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:.9em}
+input,select{font:inherit;background:var(--inp);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px;width:100%;min-width:0}
+input[type=number]{text-align:center}
+.act{display:flex;gap:4px}.act button{padding:5px 10px;font-size:.85em}
+.add{display:grid;grid-template-columns:90px 1fr 1fr auto;gap:6px;margin-top:10px}
+.brow{padding:10px 0;border-bottom:1px solid var(--line);font-size:.9em}.gl{display:grid;grid-template-columns:1fr 56px 14px 56px;gap:6px;align-items:center;margin-top:5px}
+.bg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:5px}.gc{display:flex;gap:3px;align-items:center}.gc b{color:var(--mut);width:14px}.gc input{width:50px;padding:5px}.gc i{font-style:normal}
+#st{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--acc);color:#fff;padding:6px 14px;border-radius:999px;font-size:.85em;opacity:0;transition:.3s}
+@media(max-width:620px){.row{grid-template-columns:22px 1fr 46px 10px 46px}.row .act{grid-column:2/-1}.add{grid-template-columns:1fr}}
+footer{margin-top:30px;padding:22px 24px 26px;text-align:center;border-top:4px solid var(--yel);background:rgba(255,255,255,.85)}footer b{display:block;font:400 clamp(20px,2.6vw,30px)/1.1 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:1px;color:var(--acc)}footer b em{font-style:normal;color:var(--yel)}footer span{display:block;margin-top:4px;color:var(--mut);letter-spacing:2px;text-transform:uppercase;font-size:.85em}footer small{display:block;margin-top:10px;color:var(--mut);font-size:.85em}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.eg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}.evt{font-weight:700;color:var(--acc);margin-bottom:8px}.pr{display:grid;grid-template-columns:28px 1fr 78px;gap:6px;align-items:center;margin-top:6px}.pr2{display:grid;grid-template-columns:1fr 100px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+@keyframes slideDown{from{opacity:0;transform:translateY(-28px);max-height:0;margin-bottom:-14px}to{opacity:1;transform:none;max-height:320px;margin-bottom:0}}.slide{animation:slideDown .8s ease both;overflow:hidden}@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}.slider{overflow:hidden;min-height:150px}.sl-in{animation:slideIn .6s ease both}.sw{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:clamp(16px,2vw,26px)}.sw b{color:var(--acc)}.dots{display:flex;justify-content:center;gap:6px;margin-top:12px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}@media (prefers-reduced-motion:reduce){.sl-in{animation:none}}
+</style></head><body>
+<header><h1>HEARTIAN HUSTLE <em>3.0</em><small>Aquilae 2026-27 · SH East Campus</small></h1>
+<nav id="nav"></nav></header>
+<main id="app"><div class="msg">Loading…</div></main>
+<footer><b>HEARTIAN HUSTLE <em>3.0</em></b><span>Aquilae 2026-27</span><small>Created by R/S</small></footer>
+<div id="st"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const TEAMS={t1:"B.Com TAX A & M.Com",t2:"B.Com TAX B",t3:"B.Com CA, Fintech & MSW",t4:"B.Com FA & M.Sc EVS",t5:"B.Com BA",t6:"B.Sc & M.Sc Psychology",t7:"BBA IM & BSW",t8:"BBA BA & BBA LSM",t9:"BCA & M.Sc AI",t10:"B.Sc CA, B.Com TT & B.Com GT",t11:"BA, MA English & B.Sc Economics"};
+const EVENTS=["Spell Bee","Pic Story","Visual Vortex","Blackout Poem","East Quest (Treasure Hunt)","Popzilla (Quiz)","Gambit (Debate)","Walk of Fame","Thousand Words","Impromptu (Spot Dance)","Adzap","Dionysia (Malayalam)","Dionysia (English)","Melo Tunes (Eastern Group Song)","Swar Aarohan (Solo Eastern Singing)","Rhythm & Groove (Eastern Group Dance)","Face Painting","Art Installation","Voix En Lumiere (Western Solo Singing)","Jam","Allegra (Western Group Singing)","Step Up (Western Group Dance)","IPL Auction"];
+const PLACES=[["\u{1F947}","1st",10],["\u{1F948}","2nd",7],["\u{1F949}","3rd",5]]; // [medal, name, default marks]
+const SCREEN_SECONDS=8; // seconds each page stays on screen in Screen mode
+let S={events:{},vol:{}},ref=null,isAdmin=false,view="lb",atab="ev",rot=null,auth=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tn=id=>esc(TEAMS[id]||"");
+const num=v=>Number(v)||0, fm=v=>Math.round(v*100)/100;
+const hasRes=n=>{const e=S.events["e"+n];return !!(e&&e.p&&e.p.some(x=>x))};
+
+function standings(){
+ const r={};Object.keys(TEAMS).forEach(t=>r[t]={t,g:0,s:0,b:0,ev:0,vol:num(S.vol[t])});
+ Object.values(S.events).forEach(e=>(e.p||[]).forEach((x,i)=>{if(x&&r[x.t]){r[x.t]["gsb"[i]]++;r[x.t].ev+=num(x.m)}}));
+ return Object.values(r).map(x=>({...x,tot:fm(x.ev+x.vol)})).sort((a,b)=>b.tot-a.tot||b.g-a.g||b.s-a.s||b.b-a.b||TEAMS[a.t].localeCompare(TEAMS[b.t]));
+}
+function boardTable(){
+ let o=`<div class="sc"><table><tr><th>#</th><th class="t">Team</th><th>\u{1F947}</th><th>\u{1F948}</th><th>\u{1F949}</th><th>Event marks</th><th>Volunteer</th><th>Total</th></tr>`;
+ standings().forEach((r,i)=>{o+=`<tr class="${i<3&&r.tot>0?"top":""}"><td>${i+1}</td><td class="t">${tn(r.t)}</td><td>${r.g}</td><td>${r.s}</td><td>${r.b}</td><td>${fm(r.ev)}</td><td>${fm(r.vol)}</td><td class="p">${r.tot}</td></tr>`});
+ return o+"</table></div>";
+}
+const seen={};
+function evCard(n,name,slide,delay){
+ const e=S.events["e"+n];
+ return `<div class="card${slide?" slide":""}"${slide?` style="animation-delay:${delay}s"`:""}><div class="evt">${n}. ${esc(name)}</div>`+PLACES.map((p,i)=>{const x=e&&e.p&&e.p[i];return `<div class="m"><span>${p[0]} ${x?tn(x.t):'<span class="pend">\u2013</span>'}</span>${x?`<b>${fm(num(x.m))}</b>`:""}</div>`}).join("")+`</div>`;
+}
+let sIdx=0,sTimer=null,sItems=[],sCount=0;
+const SLIDE_SECONDS=6; // seconds each winners slide stays on screen
+function slideInner(){
+ if(!sItems.length)return "";
+ const x=sItems[sIdx%sItems.length],e=S.events["e"+x.n];
+ return `<div class="sl-in"><div class="evt">${x.n}. ${esc(x.nm)}</div>`+PLACES.map((p,i)=>{const w=e&&e.p&&e.p[i];return w?`<div class="sw"><span>${p[0]} ${tn(w.t)}</span><b>${fm(num(w.m))}</b></div>`:""}).join("")+`</div><div class="dots">${sItems.map((_,i)=>`<i class="${i==sIdx%sItems.length?"on":""}"></i>`).join("")}</div>`;
+}
+function slideList(){
+ sItems=EVENTS.map((nm,i)=>({n:i+1,nm,ts:(S.events["e"+(i+1)]||{}).ts||0})).filter(x=>hasRes(x.n)).sort((a,b)=>b.ts-a.ts||a.n-b.n);
+ if(!sItems.length){if(sTimer){clearInterval(sTimer);sTimer=null}sCount=0;return ""}
+ if(sItems.length>sCount)sIdx=0; // a new winner list entry: show the newest first
+ sCount=sItems.length;if(sIdx>=sItems.length)sIdx=0;
+ if(!sTimer)sTimer=setInterval(()=>{if(sItems.length<2)return;sIdx=(sIdx+1)%sItems.length;const el=$("sl");if(el)el.innerHTML=slideInner()},SLIDE_SECONDS*1000);
+ return `<h2 style="margin:24px 0 10px">\u{1F3C5} Event Winners</h2><div class="card slider" id="sl">${slideInner()}</div>`;
+}
+function renderPublic(){
+ if(view=="lb"){const d=EVENTS.filter((_,i)=>hasRes(i+1)).length;
+  $("app").innerHTML=`<div class="card"><h2>\u{1F3C6} Overall Leaderboard</h2><div class="pend" style="margin-bottom:8px">${d} of ${EVENTS.length} events announced</div>${boardTable()}</div>`+slideList()}
+ else $("app").innerHTML=`<div class="eg">${EVENTS.map((n,i)=>evCard(i+1,n)).join("")}</div>`;
+}
+function nav(){
+ if(location.hash=="#admin"&&isAdmin){$("nav").innerHTML=`<button onclick="location.hash=''">\u2190 Public view</button>`+[["ev","\u{1F3C5} Events"],["vol","\u{1F64B} Volunteer marks"]].map(([k,l])=>`<button class="${atab==k?"on":""}" onclick="setA('${k}')">${l}</button>`).join("")+`<button onclick="doLogout()">Logout</button>`;return}
+ $("nav").innerHTML="";
+}
+function setV(v){view=v;nav();render()}
+function setA(k){atab=k;nav();renderAdmin()}
+function toggleRot(){if(rot){clearInterval(rot);rot=null}else{rot=setInterval(()=>setV(view=="lb"?"ev":"lb"),SCREEN_SECONDS*1000)}nav()}
+
+/* ---------- admin ---------- */
+function toast(t){const s=$("st");s.textContent=t;s.style.opacity=1;setTimeout(()=>s.style.opacity=0,2200)}
+async function save(){try{await ref.set(S);toast("Saved \u2713");render()}catch(e){toast("Save failed: "+((e&&(e.code||e.message))||""))}}
+function opts(sel){return Object.keys(TEAMS).map(k=>`<option value="${k}" ${k==sel?"selected":""}>${esc(TEAMS[k])}</option>`).join("")}
+function evAdmin(n,name){
+ const e=S.events["e"+n];
+ return `<div class="card"><div class="evt">${n}. ${esc(name)} ${hasRes(n)?"\u2705":""}</div>`+PLACES.map((p,i)=>{const x=e&&e.p&&e.p[i];
+  return `<div class="pr"><span>${p[0]}</span><select id="t${n}_${i}" onchange="defM(${n},${i})"><option value="">\u2013 team \u2013</option>${opts(x&&x.t)}</select><input type="number" step="any" id="m${n}_${i}" value="${x?x.m:""}" placeholder="marks"></div>`}).join("")
+  +`<div class="act" style="margin-top:8px"><button class="on" onclick="saveEv(${n})">Save</button><button onclick="clrEv(${n})">Clear</button></div></div>`;
+}
+function defM(n,i){const m=$("m"+n+"_"+i);if($("t"+n+"_"+i).value&&m.value==="")m.value=PLACES[i][2]}
+function saveEv(n){const p=[],seen={};
+ for(let i=0;i<3;i++){const t=$("t"+n+"_"+i).value,m=$("m"+n+"_"+i).value;
+  if(!t){if(m!==""){toast("Choose a team for "+PLACES[i][1]+" place");return}p.push(null);continue}
+  if(seen[t]){toast("A team can take only one place");return}seen[t]=1;p.push({t,m:m===""?PLACES[i][2]:num(m)})}
+ if(!p.some(x=>x)){toast("Choose at least one team");return}
+ S.events["e"+n]={p,ts:Date.now()};save()}
+function clrEv(n){delete S.events["e"+n];save()}
+function volAdmin(){
+ return `<div class="card" style="max-width:640px;margin:auto"><h2>Volunteer marks</h2><div class="pend" style="margin-bottom:6px">Type each team\u2019s volunteer marks and press Save. They are added to the team total.</div>`+Object.keys(TEAMS).map(t=>`<div class="pr2"><span>${tn(t)}</span><input type="number" step="any" id="vt_${t}" value="${S.vol[t]??""}"></div>`).join("")+`<div class="act" style="margin-top:10px"><button class="on" onclick="saveVol()">Save volunteer marks</button></div></div>`;
+}
+function saveVol(){Object.keys(TEAMS).forEach(t=>{const v=$("vt_"+t).value;if(v==="")delete S.vol[t];else S.vol[t]=num(v)});save()}
+function renderAdmin(){$("app").innerHTML=atab=="ev"?`<div class="eg2">${EVENTS.map((n,i)=>evAdmin(i+1,n)).join("")}</div>`:volAdmin()}
+
+/* ---------- login ---------- */
+function loginForm(){return `<div class="card" style="max-width:380px;margin:30px auto"><h2>Admin Login</h2><input id="lu" placeholder="Admin ID or email" autocomplete="username" style="margin-bottom:8px"><input id="lp" type="password" placeholder="Password" autocomplete="current-password" style="margin-bottom:10px" onkeydown="if(event.key=='Enter')doLogin()"><button class="on" onclick="doLogin()" style="width:100%">Login</button><div id="le" style="color:#c0392b;font-weight:600;margin-top:8px"></div></div>`}
+async function doLogin(){const u=$("lu").value.trim().toLowerCase(),p=$("lp").value;$("le").textContent="";try{await auth.signInWithEmailAndPassword(u.includes("@")?u:u+ADMIN_DOMAIN,p)}catch(e){$("le").textContent="Wrong ID or password."}}
+function doLogout(){auth.signOut();location.hash=""}
+
+function render(){
+ nav();
+ if(location.hash=="#admin"){
+  if(isAdmin){const a=document.activeElement;if(!a||!["INPUT","SELECT"].includes(a.tagName))renderAdmin()}
+  else if(!$("lu"))$("app").innerHTML=loginForm();
+ }else renderPublic();
+}
+window.addEventListener("hashchange",()=>{if(rot&&location.hash=="#admin")toggleRot();render()});
+
+(function init(){
+ if(typeof firebase==="undefined"){nav();$("app").innerHTML='<div class="msg">Could not load Firebase. Check the internet connection, turn off ad blockers for this site, and reload. (Opening this file directly from your computer, or inside a preview, will not work.)</div>';return}
+ if(typeof FIREBASE_CONFIG==="undefined"){nav();$("app").innerHTML='<div class="msg">Setup needed: firebase-config.js is missing. Build the site with npm run build and open dist/index.html, or use the live address.</div>';return}
+ firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();
+ ref=firebase.firestore().doc("hh/events");
+ auth.onAuthStateChanged(u=>{isAdmin=!!u;render()});
+ ref.onSnapshot(s=>{const d=s.exists?s.data():{};S=JSON.parse(JSON.stringify({events:d.events||{},vol:d.vol||{}}));render()},e=>{$("app").innerHTML='<div class="msg">Could not load data. Check the Firebase setup.</div>'});
+})();
+</script></body></html>
