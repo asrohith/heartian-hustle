@@ -172,11 +172,7 @@ function renderAdmin(){
  $("app").innerHTML=atab=="ev"?`<div class="eg2">${EVENTS.map((n,i)=>evAdmin(i+1,n)).join("")}</div>`:volAdmin();
  Object.keys(draft).forEach(id=>{const el=document.getElementById(id);if(el)el.value=draft[id]});
 }
-function dropDraft(re){Object.keys(draft).forEach(k=>{if(re.test(k))delete draft[k]})}
-function renderAdmin(){
- $("app").innerHTML=atab=="ev"?`<div class="eg2">${EVENTS.map((n,i)=>evAdmin(i+1,n)).join("")}</div>`:volAdmin();
- Object.keys(draft).forEach(id=>{const el=document.getElementById(id);if(el)el.value=draft[id]});
-}
+
 
 /* ---------- login ---------- */
 function loginForm(){return `<div class="card" style="max-width:380px;margin:30px auto"><h2>Admin Login</h2><input id="lu" placeholder="Admin ID or email" autocomplete="username" style="margin-bottom:8px"><input id="lp" type="password" placeholder="Password" autocomplete="current-password" style="margin-bottom:10px" onkeydown="if(event.key=='Enter')doLogin()"><button class="on" onclick="doLogin()" style="width:100%">Login</button><div id="le" style="color:#c0392b;font-weight:600;margin-top:8px"></div></div>`}
