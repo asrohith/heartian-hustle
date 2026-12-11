@@ -97,7 +97,7 @@ function standings(){
  return Object.values(r).map(x=>({...x,tot:fm(x.ev+x.vol+x.bid)})).sort((a,b)=>b.tot-a.tot||b.g-a.g||b.s-a.s||b.b-a.b||TEAMS[a.t].localeCompare(TEAMS[b.t]));
 }
 function boardTable(){
- let o=`<div class="sc"><table><tr><th>#</th><th class="t">Team</th><th>\u{1F947}</th><th>\u{1F948}</th><th>\u{1F949}</th><th>Event marks</th><th>Bid/Extra points </th><th>Total</th></tr>`;
+ let o=`<div class="sc"><table><tr><th>#</th><th class="t">Team</th><th>\u{1F947}</th><th>\u{1F948}</th><th>\u{1F949}</th><th>Event marks</th><th>Bid/Extra points</th><th>Total</th></tr>`;
  standings().forEach((r,i)=>{o+=`<tr class="${i<3&&r.tot>0?"top":""}"><td>${i+1}</td><td class="t">${tn(r.t)}</td><td>${r.g}</td><td>${r.s}</td><td>${r.b}</td><td>${fm(r.ev)}</td><td>${fm(r.bid)}</td><td class="p">${r.tot}</td></tr>`});
  return o+"</table></div>";
 }
