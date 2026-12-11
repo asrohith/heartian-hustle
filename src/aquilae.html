@@ -146,12 +146,12 @@ function evAdmin(n,name){
 }
 function bidBlock(n){
  const bs=(S.events["e"+n]||{}).bids||[];
- return `<div class="bids"><div class="evt" style="font-size:.9em;margin-bottom:4px">\u{1F4B0} Bidding points</div>`+
+ return `<div class="bids"><div class="evt" style="font-size:.9em;margin-bottom:4px">\u{1F4B0} Bid/extra points</div>`+
   bs.map((b,i)=>`<div class="bid"><span>${tn(b.t)}</span><span><b class="${num(b.pts)<0?"neg":"pos"}">${num(b.pts)>0?"+":""}${fm(num(b.pts))}</b> <button onclick="delBid(${n},${i},this)">\u2715</button></span></div>`).join("")+
   `<div class="bidadd"><select id="bt${n}"><option value="">\u2013 team \u2013</option>${opts()}</select><input type="number" step="any" id="bp${n}" placeholder="+ or -"><button class="on" onclick="addBid(${n})">Add</button></div></div>`;
 }
 function addBid(n){const t=$("bt"+n).value,p=$("bp"+n).value;
- if(!t||p===""||!num(p)){toast("Choose a team and enter bidding points (+ or -)");return}
+ if(!t||p===""||!num(p)){toast("Choose a team and enter bid/extra points (+ or -)");return}
  const e=S.events["e"+n]||(S.events["e"+n]={});(e.bids=e.bids||[]).push({t,pts:num(p)});$("bt"+n).value="";$("bp"+n).value="";dropDraft(new RegExp("^b[tp]"+n+"$"));save()}
 function delBid(n,i,btn){
  if(btn&&btn.dataset.s!="1"){btn.dataset.s="1";btn.textContent="Sure?";setTimeout(()=>{btn.dataset.s="";btn.textContent="\u2715"},3000);return}
