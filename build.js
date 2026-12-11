@@ -26,6 +26,6 @@ const config =
 
 fs.rmSync(path.join(__dirname, "dist"), { recursive: true, force: true });
 fs.mkdirSync(path.join(__dirname, "dist"));
-fs.copyFileSync(path.join(__dirname, "src", "index.html"), path.join(__dirname, "dist", "index.html"));
+fs.copyFileSync(path.join(__dirname, "src", "aquilae.html"), path.join(__dirname, "dist", "index.html"));
 fs.writeFileSync(path.join(__dirname, "dist", "firebase-config.js"), config);
 console.log("Built dist/ successfully");
