@@ -45,6 +45,7 @@ footer{margin-top:30px;padding:22px 24px 26px;text-align:center;border-top:4px s
 @keyframes slideDown{from{opacity:0;transform:translateY(-28px);max-height:0;margin-bottom:-14px}to{opacity:1;transform:none;max-height:320px;margin-bottom:0}}.slide{animation:slideDown .8s ease both;overflow:hidden}@media (prefers-reduced-motion:reduce){.slide{animation:none}}
 @keyframes slideIn{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}.slider{overflow:hidden;min-height:150px}.sl-in{animation:slideIn .6s ease both}.sw{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:clamp(16px,2vw,26px)}.sw b{color:var(--acc)}.dots{display:flex;justify-content:center;gap:6px;margin-top:12px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}@media (prefers-reduced-motion:reduce){.sl-in{animation:none}}
 header{justify-content:center}h1{text-align:center}
+.bids{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.bid{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;font-size:.9em}.bid b.pos{color:#1a7f37}.bid b.neg{color:#c0392b}.bid button{padding:2px 8px;font-size:.8em}.bidadd{display:grid;grid-template-columns:1fr 78px auto;gap:6px;margin-top:6px}
 </style></head><body>
 <header><h1>AQUILAE   <em>2026-27</em><small>SH East Campus</small></h1>
 <nav id="nav"></nav></header>
@@ -68,13 +69,13 @@ const num=v=>Number(v)||0, fm=v=>Math.round(v*100)/100;
 const hasRes=n=>{const e=S.events["e"+n];return !!(e&&e.p&&e.p.some(x=>x))};
 
 function standings(){
- const r={};Object.keys(TEAMS).forEach(t=>r[t]={t,g:0,s:0,b:0,ev:0,vol:num(S.vol[t])});
- Object.values(S.events).forEach(e=>(e.p||[]).forEach((x,i)=>{if(x&&r[x.t]){r[x.t]["gsb"[i]]++;r[x.t].ev+=num(x.m)}}));
- return Object.values(r).map(x=>({...x,tot:fm(x.ev+x.vol)})).sort((a,b)=>b.tot-a.tot||b.g-a.g||b.s-a.s||b.b-a.b||TEAMS[a.t].localeCompare(TEAMS[b.t]));
+ const r={};Object.keys(TEAMS).forEach(t=>r[t]={t,g:0,s:0,b:0,ev:0,bid:0,vol:num(S.vol[t])});
+ Object.values(S.events).forEach(e=>{(e.p||[]).forEach((x,i)=>{if(x&&r[x.t]){r[x.t]["gsb"[i]]++;r[x.t].ev+=num(x.m)}});(e.bids||[]).forEach(b=>{if(r[b.t])r[b.t].bid+=num(b.pts)})});
+ return Object.values(r).map(x=>({...x,tot:fm(x.ev+x.vol+x.bid)})).sort((a,b)=>b.tot-a.tot||b.g-a.g||b.s-a.s||b.b-a.b||TEAMS[a.t].localeCompare(TEAMS[b.t]));
 }
 function boardTable(){
- let o=`<div class="sc"><table><tr><th>#</th><th class="t">Team</th><th>\u{1F947}</th><th>\u{1F948}</th><th>\u{1F949}</th><th>Event marks</th><th>Volunteer</th><th>Total</th></tr>`;
- standings().forEach((r,i)=>{o+=`<tr class="${i<3&&r.tot>0?"top":""}"><td>${i+1}</td><td class="t">${tn(r.t)}</td><td>${r.g}</td><td>${r.s}</td><td>${r.b}</td><td>${fm(r.ev)}</td><td>${fm(r.vol)}</td><td class="p">${r.tot}</td></tr>`});
+ let o=`<div class="sc"><table><tr><th>#</th><th class="t">Team</th><th>\u{1F947}</th><th>\u{1F948}</th><th>\u{1F949}</th><th>Event marks</th><th>Bidding points</th><th>Total</th></tr>`;
+ standings().forEach((r,i)=>{o+=`<tr class="${i<3&&r.tot>0?"top":""}"><td>${i+1}</td><td class="t">${tn(r.t)}</td><td>${r.g}</td><td>${r.s}</td><td>${r.b}</td><td>${fm(r.ev)}</td><td>${fm(r.bid)}</td><td class="p">${r.tot}</td></tr>`});
  return o+"</table></div>";
 }
 const seen={};
@@ -118,18 +119,30 @@ function evAdmin(n,name){
  const e=S.events["e"+n];
  return `<div class="card"><div class="evt">${n}. ${esc(name)} ${hasRes(n)?"\u2705":""}</div>`+PLACES.map((p,i)=>{const x=e&&e.p&&e.p[i];
   return `<div class="pr"><span>${p[0]}</span><select id="t${n}_${i}" onchange="defM(${n},${i})"><option value="">\u2013 team \u2013</option>${opts(x&&x.t)}</select><input type="number" step="any" id="m${n}_${i}" value="${x?x.m:""}" placeholder="marks"></div>`}).join("")
-  +`<div class="act" style="margin-top:8px"><button class="on" onclick="saveEv(${n})">Save</button><button onclick="clrEv(${n})">Clear</button></div></div>`;
+  +`<div class="act" style="margin-top:8px"><button class="on" onclick="saveEv(${n})">Save</button><button onclick="clrEv(${n})">Clear</button></div>`+bidBlock(n)+`</div>`;
 }
+function bidBlock(n){
+ const bs=(S.events["e"+n]||{}).bids||[];
+ return `<div class="bids"><div class="evt" style="font-size:.9em;margin-bottom:4px">\u{1F4B0} Bidding points</div>`+
+  bs.map((b,i)=>`<div class="bid"><span>${tn(b.t)}</span><span><b class="${num(b.pts)<0?"neg":"pos"}">${num(b.pts)>0?"+":""}${fm(num(b.pts))}</b> <button onclick="delBid(${n},${i},this)">\u2715</button></span></div>`).join("")+
+  `<div class="bidadd"><select id="bt${n}"><option value="">\u2013 team \u2013</option>${opts()}</select><input type="number" step="any" id="bp${n}" placeholder="+ or -"><button class="on" onclick="addBid(${n})">Add</button></div></div>`;
+}
+function addBid(n){const t=$("bt"+n).value,p=$("bp"+n).value;
+ if(!t||p===""||!num(p)){toast("Choose a team and enter bidding points (+ or -)");return}
+ const e=S.events["e"+n]||(S.events["e"+n]={});(e.bids=e.bids||[]).push({t,pts:num(p)});save()}
+function delBid(n,i,btn){
+ if(btn&&btn.dataset.s!="1"){btn.dataset.s="1";btn.textContent="Sure?";setTimeout(()=>{btn.dataset.s="";btn.textContent="\u2715"},3000);return}
+ const e=S.events["e"+n];if(e&&e.bids){e.bids.splice(i,1);if(!e.bids.length)delete e.bids;if(!Object.keys(e).length)delete S.events["e"+n]}save()}
 function defM(n,i){const m=$("m"+n+"_"+i);if($("t"+n+"_"+i).value&&m.value==="")m.value=PLACES[i][2]}
 function saveEv(n){const p=[],seen={};
  for(let i=0;i<3;i++){const t=$("t"+n+"_"+i).value,m=$("m"+n+"_"+i).value;
   if(!t){if(m!==""){toast("Choose a team for "+PLACES[i][1]+" place");return}p.push(null);continue}
   if(seen[t]){toast("A team can take only one place");return}seen[t]=1;p.push({t,m:m===""?PLACES[i][2]:num(m)})}
  if(!p.some(x=>x)){toast("Choose at least one team");return}
- S.events["e"+n]={p,ts:Date.now()};save()}
-function clrEv(n){delete S.events["e"+n];save()}
+ S.events["e"+n]={...(S.events["e"+n]||{}),p,ts:Date.now()};save()}
+function clrEv(n){const e=S.events["e"+n];if(e&&e.bids&&e.bids.length)S.events["e"+n]={bids:e.bids};else delete S.events["e"+n];save()}
 function volAdmin(){
- return `<div class="card" style="max-width:640px;margin:auto"><h2>Volunteer marks</h2><div class="pend" style="margin-bottom:6px">Type each team\u2019s volunteer marks and press Save. They are added to the team total.</div>`+Object.keys(TEAMS).map(t=>`<div class="pr2"><span>${tn(t)}</span><input type="number" step="any" id="vt_${t}" value="${S.vol[t]??""}"></div>`).join("")+`<div class="act" style="margin-top:10px"><button class="on" onclick="saveVol()">Save volunteer marks</button></div></div>`;
+ return `<div class="card" style="max-width:640px;margin:auto"><h2>Volunteer marks</h2><div class="pend" style="margin-bottom:6px">Type each team\u2019s volunteer marks and press Save. They are added to each team\u2019s total but are not shown on the public page.</div>`+Object.keys(TEAMS).map(t=>`<div class="pr2"><span>${tn(t)}</span><input type="number" step="any" id="vt_${t}" value="${S.vol[t]??""}"></div>`).join("")+`<div class="act" style="margin-top:10px"><button class="on" onclick="saveVol()">Save volunteer marks</button></div></div>`;
 }
 function saveVol(){Object.keys(TEAMS).forEach(t=>{const v=$("vt_"+t).value;if(v==="")delete S.vol[t];else S.vol[t]=num(v)});save()}
 function renderAdmin(){$("app").innerHTML=atab=="ev"?`<div class="eg2">${EVENTS.map((n,i)=>evAdmin(i+1,n)).join("")}</div>`:volAdmin()}
