@@ -46,6 +46,29 @@ footer{margin-top:30px;padding:22px 24px 26px;text-align:center;border-top:4px s
 @keyframes slideIn{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}.slider{overflow:hidden;min-height:150px}.sl-in{animation:slideIn .6s ease both}.sw{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:clamp(16px,2vw,26px)}.sw b{color:var(--acc)}.dots{display:flex;justify-content:center;gap:6px;margin-top:12px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}@media (prefers-reduced-motion:reduce){.sl-in{animation:none}}
 header{justify-content:center}h1{text-align:center}
 .bids{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.bid{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;font-size:.9em}.bid b.pos{color:#1a7f37}.bid b.neg{color:#c0392b}.bid button{padding:2px 8px;font-size:.8em}.bidadd{display:grid;grid-template-columns:1fr 78px auto;gap:6px;margin-top:6px}
+/* ONE-SCREEN VIEW: public page on big screens */
+@media (min-width:900px) and (min-height:520px){
+ body.tv{height:100vh;overflow:hidden;display:flex;flex-direction:column}
+ body.tv header{padding:1vh 24px}
+ body.tv h1{font-size:clamp(20px,4.6vh,44px)}
+ body.tv main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;gap:1.2vh;padding:1.2vh 24px}
+ body.tv main>.card{padding:1vh 20px;border-radius:2vh}
+ body.tv main>.card:first-child{flex:1;min-height:0;display:flex;flex-direction:column}
+ body.tv main h2{font-size:clamp(16px,3.2vh,30px);margin:0 0 .4vh}
+ body.tv main>h2{margin:0!important}
+ body.tv .card>.pend{margin-bottom:.4vh!important;font-size:1.7vh}
+ body.tv .sc{flex:1;min-height:0;overflow:hidden}
+ body.tv table{font-size:clamp(11px,2vh,22px)}
+ body.tv th,body.tv td{padding:.35vh 6px}
+ body.tv td.t,body.tv th.t{min-width:0}
+ body.tv .slider{flex:none;height:21vh;min-height:0}
+ body.tv .evt{font-size:clamp(13px,2.3vh,24px);margin-bottom:.3vh}
+ body.tv .sw{padding:.4vh 0;font-size:clamp(13px,2.3vh,26px)}
+ body.tv .dots{margin-top:.6vh}
+ body.tv footer{margin-top:0;padding:.8vh 24px}
+ body.tv footer b{font-size:clamp(14px,2.4vh,26px)}
+ body.tv footer small{margin-top:.2vh}
+}
 </style></head><body>
 <header><h1>AQUILAE   <em>2026-27</em><small>SH East Campus</small></h1>
 <nav id="nav"></nav></header>
@@ -154,6 +177,7 @@ function doLogout(){auth.signOut();location.hash=""}
 
 function render(){
  nav();
+ document.body.classList.toggle("tv",location.hash!="#admin");
  if(location.hash=="#admin"){
   if(isAdmin){const a=document.activeElement;if(!a||!["INPUT","SELECT"].includes(a.tagName))renderAdmin()}
   else if(!$("lu"))$("app").innerHTML=loginForm();
