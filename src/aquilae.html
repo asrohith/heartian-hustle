@@ -46,29 +46,40 @@ footer{margin-top:30px;padding:22px 24px 26px;text-align:center;border-top:4px s
 @keyframes slideIn{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}.slider{overflow:hidden;min-height:150px}.sl-in{animation:slideIn .6s ease both}.sw{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:clamp(16px,2vw,26px)}.sw b{color:var(--acc)}.dots{display:flex;justify-content:center;gap:6px;margin-top:12px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}@media (prefers-reduced-motion:reduce){.sl-in{animation:none}}
 header{justify-content:center}h1{text-align:center}
 .bids{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.bid{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;font-size:.9em}.bid b.pos{color:#1a7f37}.bid b.neg{color:#c0392b}.bid button{padding:2px 8px;font-size:.8em}.bidadd{display:grid;grid-template-columns:1fr 78px auto;gap:6px;margin-top:6px}
+.wcard{margin-top:16px}.whd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.whd .pend{margin:0}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.bx{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;min-width:0;overflow:hidden;scroll-snap-align:start}
+.bx.new{animation:slideIn .6s ease both}
+.bt{font-weight:700;color:var(--acc);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl{display:flex;justify-content:space-between;gap:8px;font-size:.92em;padding:2px 0}.bl span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bl b{color:var(--acc)}
 /* ONE-SCREEN VIEW: public page on big screens */
 @media (min-width:900px) and (min-height:520px){
  body.tv{height:100vh;overflow:hidden;display:flex;flex-direction:column}
- body.tv header{padding:1vh 24px}
- body.tv h1{font-size:clamp(20px,4.6vh,44px)}
+ body.tv header{padding:.8vh 24px}
+ body.tv h1{font-size:clamp(18px,4vh,40px)}
+ body.tv h1 small{margin-top:0}
  body.tv main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;gap:1.2vh;padding:1.2vh 24px}
  body.tv main>.card{padding:1vh 20px;border-radius:2vh}
- body.tv main>.card:first-child{flex:1;min-height:0;display:flex;flex-direction:column}
- body.tv main h2{font-size:clamp(16px,3.2vh,30px);margin:0 0 .4vh}
- body.tv main>h2{margin:0!important}
- body.tv .card>.pend{margin-bottom:.4vh!important;font-size:1.7vh}
- body.tv .sc{flex:1;min-height:0;overflow:hidden}
- body.tv table{font-size:clamp(11px,2vh,22px)}
+ body.tv main>.card:first-child{flex:none;display:flex;flex-direction:column}
+ body.tv main h2{font-size:clamp(16px,3vh,28px);margin:0 0 .3vh}
+ body.tv .card>.pend{margin-bottom:.3vh!important;font-size:1.6vh}
+ body.tv .sc{overflow:hidden}
+ body.tv table{font-size:clamp(11px,2vh,22px);line-height:1.25}
  body.tv th,body.tv td{padding:.35vh 6px}
+ body.tv td.p{font-size:1.05em}
  body.tv td.t,body.tv th.t{min-width:0}
- body.tv .slider{flex:none;height:21vh;min-height:0}
- body.tv .evt{font-size:clamp(13px,2.3vh,24px);margin-bottom:.3vh}
- body.tv .sw{padding:.4vh 0;font-size:clamp(13px,2.3vh,26px)}
- body.tv .dots{margin-top:.6vh}
- body.tv footer{margin-top:0;padding:.8vh 24px}
- body.tv footer b{font-size:clamp(14px,2.4vh,26px)}
- body.tv footer small{margin-top:.2vh}
+ body.tv .wcard{flex:1;min-height:0;display:flex;flex-direction:column;margin:0}
+ body.tv .whd .pend{font-size:1.6vh}
+ body.tv .wgrid{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;align-content:start;gap:1.2vh 12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+ body.tv .wgrid::-webkit-scrollbar{display:none}
+ body.tv .bx{padding:.8vh 12px;border-radius:1.4vh;display:flex;flex-direction:column;justify-content:center}
+ body.tv .bt{font-size:clamp(11px,1.9vh,20px)}
+ body.tv .bl{font-size:clamp(11px,1.8vh,19px);padding:.2vh 0}
+ body.tv footer{margin-top:0;padding:.7vh 24px;display:flex;justify-content:center;align-items:baseline;gap:12px}
+ body.tv footer b{font-size:clamp(13px,2.4vh,24px)}
+ body.tv footer small{margin:0}
 }
+
 </style></head><body>
 <header><h1>AQUILAE   <em>2026-27</em><small>SH East Campus</small></h1>
 <nav id="nav"></nav></header>
@@ -106,24 +117,45 @@ function evCard(n,name,slide,delay){
  const e=S.events["e"+n];
  return `<div class="card${slide?" slide":""}"${slide?` style="animation-delay:${delay}s"`:""}><div class="evt">${n}. ${esc(name)}</div>`+PLACES.map((p,i)=>{const x=e&&e.p&&e.p[i];return `<div class="m"><span>${p[0]} ${x?tn(x.t):'<span class="pend">\u2013</span>'}</span>${x?`<b>${fm(num(x.m))}</b>`:""}</div>`}).join("")+`</div>`;
 }
-let sIdx=0,sTimer=null,sItems=[],sCount=0;
-const SLIDE_SECONDS=6; // seconds each winners slide stays on screen
-function slideInner(){
- if(!sItems.length)return "";
- const x=sItems[sIdx%sItems.length],e=S.events["e"+x.n];
- return `<div class="sl-in"><div class="evt">${x.n}. ${esc(x.nm)}</div>`+PLACES.map((p,i)=>{const w=e&&e.p&&e.p[i];return w?`<div class="sw"><span>${p[0]} ${tn(w.t)}</span><b>${fm(num(w.m))}</b></div>`:""}).join("")+`</div><div class="dots">${sItems.map((_,i)=>`<i class="${i==sIdx%sItems.length?"on":""}"></i>`).join("")}</div>`;
+let sTimer=null,sItems=[],sCount=0;
+const SLIDE_SECONDS=6; // seconds each page of winner boxes stays on screen
+const wseen={};
+function winBox(x,fresh){
+ const e=S.events["e"+x.n];
+ return `<div class="bx${fresh?" new":""}"><div class="bt" title="${esc(x.nm)}">${x.n}. ${esc(x.nm)}</div>`+PLACES.map((p,i)=>{const w=e&&e.p&&e.p[i];return w?`<div class="bl"><span>${p[0]} ${tn(w.t)}</span><b>${fm(num(w.m))}</b></div>`:""}).join("")+`</div>`;
 }
 function slideList(){
  sItems=EVENTS.map((nm,i)=>({n:i+1,nm,ts:(S.events["e"+(i+1)]||{}).ts||0})).filter(x=>hasRes(x.n)).sort((a,b)=>b.ts-a.ts||a.n-b.n);
+ Object.keys(wseen).forEach(k=>{if(!sItems.some(x=>String(x.n)===k))delete wseen[k]});
  if(!sItems.length){if(sTimer){clearInterval(sTimer);sTimer=null}sCount=0;return ""}
- if(sItems.length>sCount)sIdx=0; // a new winner list entry: show the newest first
- sCount=sItems.length;if(sIdx>=sItems.length)sIdx=0;
- if(!sTimer)sTimer=setInterval(()=>{if(sItems.length<2)return;sIdx=(sIdx+1)%sItems.length;const el=$("sl");if(el)el.innerHTML=slideInner()},SLIDE_SECONDS*1000);
- return `<h2 style="margin:24px 0 10px">\u{1F3C5} Event Winners</h2><div class="card slider" id="sl">${slideInner()}</div>`;
+ sCount=sItems.length;
+ const boxes=sItems.map(x=>{const f=!wseen[x.n];wseen[x.n]=1;return winBox(x,f)}).join("");
+ if(!sTimer)sTimer=setInterval(nextPage,SLIDE_SECONDS*1000);
+ return `<div class="card wcard"><div class="whd"><h2>\u{1F3C5} Event Winners</h2><span class="pend" id="wpg"></span></div><div class="wgrid" id="wg">${boxes}</div></div>`;
 }
+function tvOn(){return document.body.classList.contains("tv")&&matchMedia("(min-width:900px) and (min-height:520px)").matches}
+function pageInfo(g){const cols=Math.max(1,getComputedStyle(g).gridTemplateColumns.split(" ").length),rows=+g.dataset.rows||1,total=Math.ceil(g.children.length/cols),pages=Math.max(1,Math.ceil(total/rows));return{cols,rows,pages}}
+function showPage(g,i){const p=$("wpg"),n=pageInfo(g).pages;if(p)p.textContent=n>1?"Page "+(i+1)+" of "+n:""}
+function fitGrid(){
+ const g=$("wg");if(!g)return;
+ if(!tvOn()){g.style.gridAutoRows="";g.dataset.rows="";const p=$("wpg");if(p)p.textContent="";return}
+ const gap=parseFloat(getComputedStyle(g).rowGap)||8,H=g.clientHeight,minR=window.innerHeight*0.105;
+ const rows=Math.max(1,Math.floor((H+gap)/(minR+gap))),rh=(H-(rows-1)*gap)/rows;
+ g.style.gridAutoRows=rh+"px";g.dataset.rows=rows;g.dataset.rh=rh;g.dataset.gap=gap;
+ g.scrollTop=0;showPage(g,0);
+}
+function nextPage(){
+ const g=$("wg");if(!g||!tvOn())return;
+ const pages=pageInfo(g).pages;if(pages<2)return;
+ const step=(+g.dataset.rows)*((+g.dataset.rh)+(+g.dataset.gap));
+ const cur=Math.round(g.scrollTop/step),nx=(cur+1)%pages;
+ g.scrollTo({top:nx*step,behavior:"smooth"});showPage(g,nx);
+}
+window.addEventListener("resize",fitGrid);
+
 function renderPublic(){
  if(view=="lb"){const d=EVENTS.filter((_,i)=>hasRes(i+1)).length;
-  $("app").innerHTML=`<div class="card"><h2>\u{1F3C6} Overall Leaderboard</h2><div class="pend" style="margin-bottom:8px">${d} of ${EVENTS.length} events announced</div>${boardTable()}</div>`+slideList()}
+  $("app").innerHTML=`<div class="card"><h2>\u{1F3C6} Overall Leaderboard</h2><div class="pend" style="margin-bottom:8px">${d} of ${EVENTS.length} events announced</div>${boardTable()}</div>`+slideList();fitGrid()}
  else $("app").innerHTML=`<div class="eg">${EVENTS.map((n,i)=>evCard(i+1,n)).join("")}</div>`;
 }
 function nav(){
