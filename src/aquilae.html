@@ -74,7 +74,7 @@ header{justify-content:center}h1{text-align:center}
  body.tv .wgrid{height:14vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;gap:1.2vh 1.2vw;grid-template-columns:repeat(4,1fr)}
  body.tv .wgrid::-webkit-scrollbar{display:none}
  body.tv .bx{padding:.6vh 12px;border-radius:1.4vh;display:flex;flex-direction:column;justify-content:center}
- body.tv .bt{font-size:clamp(11px,1.8vh,22px);line-height:1.12;margin-bottom:.3vh;white-space:normal;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ body.tv .bt{font-size:clamp(11px,1.8vh,22px);line-height:1.12;margin-bottom:.3vh;white-space:normal;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical}
  body.tv .bl{font-size:clamp(11px,1.7vh,20px);line-height:1.2;padding:.15vh 0}
  body.tv footer{margin-top:0;padding:.7vh 24px;display:flex;justify-content:center;align-items:baseline;gap:12px}
  body.tv footer b{font-size:clamp(13px,2.4vh,24px)}
@@ -123,7 +123,7 @@ const SLIDE_SECONDS=6; // seconds each page of winner boxes stays on screen
 const wseen={};
 function winBox(x,fresh){
  const e=S.events["e"+x.n];
- return `<div class="bx${fresh?" new":""}"><div class="bt" title="${esc(x.nm)}">${x.n}. ${esc(x.nm)}</div>`+PLACES.map((p,i)=>{const w=e&&e.p&&e.p[i];return w?`<div class="bl"><span>${p[0]} ${tn(w.t)}</span><b>${fm(num(w.m))}</b></div>`:""}).join("")+`</div>`;
+ return `<div class="bx${fresh?" new":""}"><div class="bt" title="${esc(x.nm)}">${esc(x.nm)}</div>`+PLACES.map((p,i)=>{const w=e&&e.p&&e.p[i];return w?`<div class="bl"><span>${p[0]} ${tn(w.t)}</span><b>${fm(num(w.m))}</b></div>`:""}).join("")+`</div>`;
 }
 function slideList(){
  sItems=EVENTS.map((nm,i)=>({n:i+1,nm,ts:(S.events["e"+(i+1)]||{}).ts||0})).filter(x=>hasRes(x.n)).sort((a,b)=>b.ts-a.ts||a.n-b.n);
