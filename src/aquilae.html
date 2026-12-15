@@ -203,7 +203,6 @@ function addPl(n,i){
  const t=$("t"+n+"_"+i).value,m=$("m"+n+"_"+i).value;
  if(!t){toast("Choose a team first");return}
  const e=S.events["e"+n]||(S.events["e"+n]={});
-if([0,1,2].some(k=>k!==i&&placeList(e,k).some(x=>x.t===t))){toast("This team is already placed in another position in this event");return}
  migrate(e);e.pl[i].push({t,m:m===""?PLACES[i][2]:num(m)});e.ts=Date.now();
  $("t"+n+"_"+i).value="";$("m"+n+"_"+i).value="";dropDraft(new RegExp("^[tm]"+n+"_"+i+"$"));save()}
 function delPl(n,i,j,btn){
